@@ -86,7 +86,7 @@ Every security measure here was a deliberate decision made before writing a sing
 - Resource limits on every pod — one pod cannot starve the entire node
 
 **AWS level**
-- IRSA (IAM Roles for Service Accounts): the backend pod assumes an IAM role scoped to read only this project's secrets — no AWS keys stored anywhere
+- IRSA (IAM Roles for Service Accounts): the backend pod assumes an IAM role scoped to read only this project's secrets, so the pod holds no AWS keys. The CI/CD pipeline still uses AWS access keys stored in GitHub Secrets. Moving the pipeline to GitHub OIDC is a planned improvement.
 - MongoDB connection string lives in AWS Secrets Manager, synced automatically into the cluster by the External Secrets Operator — never written into a YAML file or committed to git
 - Worker nodes in private subnets — no direct internet exposure
 - Manual approval gate in GitHub Actions before any production deploy
@@ -96,8 +96,8 @@ Every security measure here was a deliberate decision made before writing a sing
 ## Running locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/beyond-tokyo.git
-cd beyond-tokyo
+git clone https://github.com/maximri2411-cell/Japan-Trip-Planner-API.git
+cd Japan-Trip-Planner-API
 docker compose up --build
 ```
 
